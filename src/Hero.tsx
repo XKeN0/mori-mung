@@ -1,5 +1,6 @@
 
 import logo from "./assets/morimung-logo.png";
+import tagline from "./assets/morimung-tagline.png";
 import vidbg from "./assets/background/hero-video.mp4";
 
 import "./Hero.css";
@@ -54,7 +55,7 @@ function Hero() {
                     <span className="hero-label-line" />
 
                     <span>
-                        NATURAL FOOD · MORI MUNG
+                        SMART CRUNCH · HAPPY MUNCH
                     </span>
 
                     <span className="hero-label-line" />
@@ -70,17 +71,11 @@ function Hero() {
                     className="mori-mung-logo"
                 />
 
-
-                {/* TAGLINE */}
-
-                <h1 className="hero-title">
-
-                    Naturally Better,
-                    <br />
-
-                    <span>Naturally You.</span>
-
-                </h1>
+                <img
+                    src={tagline}
+                    alt="Mori Mung"
+                    className="mori-mung-tagline"
+                />
 
 
                 {/* DESCRIPTION */}

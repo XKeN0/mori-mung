@@ -217,6 +217,38 @@
 
 }
 
+.mori-mung-tagline {
+
+    width: auto;
+
+    height: 100px;
+
+    display: block;
+
+    opacity: 0;
+
+    transform:
+        translateY(60px)
+        scale(0.9);
+
+    animation:
+
+        logoEnter 1.8s
+        cubic-bezier(.22, 1, .36, 1)
+        0.35s forwards,
+
+        logoFloat 5s
+        ease-in-out
+        2.2s infinite;
+
+    filter:
+        drop-shadow(
+            0 20px 35px
+            rgba(0, 0, 0, 0.3)
+        );
+
+}
+
 
 /* =====================================================
    TITLE

@@ -87,7 +87,7 @@ function About() {
                     </div>
 
                     <NormalText
-                        text="Mori Mung brings together carefully selected ingredients to create wholesome food that is naturally good and satisfying. Every ingredient is chosen with purpose, bringing together flavour, nutrition and quality in every bite."
+                        text="A crispy twist on classic murukku made with moringa and mung beans-crafted for everyday snacking with rich flavour and wholesome goodness in every bite."
                     />
 
                     <div className="about-line" />
