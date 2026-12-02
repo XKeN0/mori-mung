@@ -21,10 +21,12 @@ function Section({ children, id }: SectionProps) {
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                setIsVisible(entry.isIntersecting);
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                }
             },
             {
-                threshold: 0.25,
+                threshold: 0.05,
             }
         );
 

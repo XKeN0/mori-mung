@@ -340,14 +340,15 @@
 @media (max-width: 650px) {
 
     .footer-container {
-        padding: 72px 25px 24px;
+        min-height: auto;
+        padding: 64px 24px 32px;
         gap: 36px;
     }
 
     .footer-main {
         grid-template-columns: 1fr 1fr;
         justify-content: stretch;
-        gap: 36px 24px;
+        gap: 32px 24px;
         padding: 32px 0;
     }
 
@@ -356,7 +357,7 @@
     }
 
     .footer-brand-name {
-        font-size: clamp(68px, 20vw, 130px);
+        font-size: clamp(64px, 19vw, 120px);
     }
 
     .footer-bottom {

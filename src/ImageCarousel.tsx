@@ -52,7 +52,7 @@ export default function ImageCarousel() {
                 }
             },
             {
-                threshold: 0.3,
+                threshold: 0.12,
             }
         );
 

@@ -311,13 +311,15 @@
 
 .image-track {
 
+    --track-gap: 35px;
+
     display: flex;
 
     align-items: center;
 
     width: max-content;
 
-    gap: 35px;
+    gap: var(--track-gap);
 
     animation:
         scroll-left
@@ -593,7 +595,7 @@
         transform:
             translateX(
                 calc(
-                    -50% - 17.5px
+                    -50% - var(--track-gap) / 2
                 )
             );
 
@@ -697,92 +699,72 @@
 @media (max-width: 600px) {
 
     .carousel-container {
-
-        min-height: 650px;
-
+        height: auto;
+        min-height: 75dvh;
+        padding: 88px 0 72px;
     }
-
 
     .carousel-heading {
-
-        margin-bottom: 45px;
-
+        margin-bottom: 40px;
+        padding: 0 20px;
     }
-
 
     .carousel-heading h2 {
-
-        font-size: 65px;
-
+        font-size: clamp(48px, 14vw, 68px);
     }
-
 
     .carousel-label {
-
-        font-size: 7px;
-
+        font-size: 10px;
         letter-spacing: 3px;
-
     }
-
 
     .carousel-label span {
-
-        width: 25px;
-        
-
+        width: 24px;
     }
-
 
     .carousel-heading p {
-
-        font-size: 9px;
-
+        font-size: 12px;
+        margin-top: 14px;
     }
 
+    .carousel-fade {
+        width: 10%;
+    }
 
     .image-track {
-
-        gap: 20px;
-
-        animation-duration:
-            35s;
-
+        --track-gap: 16px;
+        animation-duration: 32s;
     }
-
 
     .logo-card {
-
-        width: 160px;
+        width: 155px;
         height: 140px;
-
         border-radius: 15px;
-
+        gap: 10px;
     }
 
+    .logo-number {
+        font-size: 9px;
+    }
 
     .logo-image-wrapper {
-
-        width: 80px;
-        height: 60px;
-
+        width: 86px;
+        height: 62px;
     }
 
+    .logo-name {
+        font-size: 11px;
+    }
 
     .carousel-bottom {
-
-        left: 25px;
-        right: 25px;
-
-        bottom: 22px;
-
+        left: 20px;
+        right: 20px;
+        bottom: 24px;
     }
 
-
     .carousel-bottom span {
-
-        font-size: 6px;
-
+        font-size: 9px;
+        letter-spacing: 2px;
     }
 
 }

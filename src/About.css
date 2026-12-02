@@ -779,14 +779,12 @@
 @media (max-width: 768px) {
 
     .about-container {
-        height: 100vh;
-        min-height: 700px;
+        height: auto;
+        min-height: 100dvh;
 
-        padding: 80px 20px;
+        padding: 92px 20px 56px;
 
         box-sizing: border-box;
-
-        overflow-y: hidden;
     }
 
     .about-content {
@@ -795,12 +793,12 @@
         display: flex;
         flex-direction: column;
 
-        gap: 10px;
+        gap: 28px;
     }
 
     .about-text {
         width: 100%;
-        max-width: 600px;
+        max-width: 540px;
 
         text-align: center;
 
@@ -808,50 +806,70 @@
     }
 
     .about-label {
-        font-size: 10px;
+        font-size: 11px;
         letter-spacing: 4px;
+        margin-bottom: 12px;
+    }
+
+    .about-heading {
+        margin: 8px 0 18px;
+    }
+
+    .about-heading h1 {
+        font-size: clamp(2.4rem, 11vw, 3.6rem);
+        margin: 0 auto 16px;
     }
 
     .about-text > p {
         margin-left: auto;
         margin-right: auto;
 
-        font-size: 12px;
-        line-height: 1.7;
+        font-size: 13.5px;
+        line-height: 1.75;
     }
 
     .about-line {
-        margin: 25px auto 0;
+        margin: 24px auto 0;
     }
 
     .about-stats {
         justify-content: center;
+        gap: 28px;
+        margin-top: 24px;
+    }
 
-        gap: 30px;
+    .about-stat span {
+        font-size: 16px;
+    }
 
-        margin-top: 25px;
+    .about-stat p {
+        font-size: 10px;
+        letter-spacing: 1.5px;
     }
 
     .about-product {
         width: 100%;
-
-        height: 330px;
-
+        height: 280px;
         order: 2;
     }
 
-    .mori-container {
-        width: 300px;
-        height: 300px;
+    .product-glow {
+        width: 260px;
+        height: 260px;
     }
 
-    .product-circle1 {
+    .mori-container {
         width: 250px;
         height: 250px;
     }
 
+    .product-circle1 {
+        width: 220px;
+        height: 220px;
+    }
+
     .mori-container img {
-        width: 250px;
+        width: 220px;
     }
 
     .product-caption {
@@ -860,16 +878,18 @@
     }
 
     .about-bean {
-        width: 50px;
+        width: 44px;
     }
 
     .bean-one {
+        top: 10%;
         left: 3%;
     }
 
     .bean-two {
         right: 3%;
-        width: 40px;
+        top: 14%;
+        width: 36px;
     }
 
     .bean-three {
@@ -885,33 +905,33 @@
 @media (max-width: 480px) {
 
     .about-container {
-        padding: 70px 18px;
+        padding: 84px 18px 48px;
     }
 
     .about-stats {
-        gap: 20px;
+        gap: 22px;
     }
 
     .about-stat p {
-        font-size: 9px;
+        font-size: 9.5px;
     }
 
     .about-product {
-        height: 300px;
+        height: 250px;
     }
 
     .mori-container {
-        width: 260px;
-        height: 260px;
-    }
-
-    .product-circle1 {
         width: 220px;
         height: 220px;
     }
 
+    .product-circle1 {
+        width: 195px;
+        height: 195px;
+    }
+
     .mori-container img {
-        width: 220px;
+        width: 195px;
     }
 }
 

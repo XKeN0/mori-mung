@@ -633,9 +633,9 @@
     display: grid;
 
     grid-template-columns:
-        repeat(4, 1fr);
+        repeat(3, 1fr);
 
-    gap: 10px;
+    gap: 12px;
 }
 
 
@@ -832,91 +832,114 @@
 @media (max-width: 768px) {
 
     .feedback-page {
-        min-height: 850px;
+        height: auto;
+        min-height: 100dvh;
+
+        padding: 92px 20px 48px;
+        gap: 32px;
 
         justify-content: flex-start;
     }
 
     .feedback-main {
         grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 0;
+    }
 
-        gap: 35px;
-
-        padding:
-            100px
-            25px
-            220px;
+    .feedback-label {
+        font-size: 10px;
+        margin-bottom: 14px;
     }
 
     .feedback-heading h1 {
-        font-size: 58px;
+        font-size: clamp(44px, 13vw, 58px);
     }
 
     .feedback-heading p {
-        margin-top: 15px;
+        margin-top: 14px;
+        font-size: 13px;
     }
 
     .feedback-quote {
-        min-height: 240px;
+        min-height: 210px;
+        padding: 24px 20px;
+    }
 
-        padding:
-            25px 25px;
+    .quote-mark {
+        font-size: 90px;
+        top: -18px;
+        left: 14px;
+    }
+
+    .feedback-stars {
+        margin-bottom: 14px;
     }
 
     .quote-text {
-        font-size: 21px;
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .quote-author {
+        margin-top: 22px;
+    }
+
+    .quote-author span {
+        font-size: 11px;
+    }
+
+    .feedback-navigation {
+        margin-top: 28px;
+        gap: 10px;
+    }
+
+    .feedback-dot {
+        width: 9px;
+        height: 9px;
+    }
+
+    .feedback-dot.active {
+        width: 32px;
     }
 
     .feedback-benefits {
-        left: 20px;
-        right: 20px;
-        bottom: 25px;
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
 
         flex-direction: column;
-
         align-items: stretch;
-
-        gap: 12px;
+        gap: 14px;
     }
 
     .benefits-heading {
-        display: none;
+        display: flex;
+    }
+
+    .benefits-heading span {
+        font-size: 10px;
     }
 
     .benefit-container {
-        grid-template-columns:
-            repeat(2, 1fr);
-
-        gap: 8px;
+        grid-template-columns: 1fr;
+        gap: 10px;
     }
 
     .benefit-item {
-        min-height: 55px;
+        min-height: 58px;
+        padding: 12px 16px;
+        border-radius: 10px;
     }
 
-    .feedback-mascot {
-        top: 75px;
-        right: 20px;
+    .benefit-number {
+        font-size: 9px;
     }
 
-    .mascot-container {
-        width: 55px;
-        height: 55px;
-    }
-
-    .mascot {
-        width: 42px;
-    }
-
-    .mascot-hint {
-        display: none;
-    }
-
-    .content-reveal {
-        top: 145px;
-        right: 20px;
-        left: 20px;
-        width: auto;
+    .benefit-item h3 {
+        font-size: 19px;
     }
 
 }
@@ -928,15 +951,8 @@
 
 @media (max-width: 450px) {
 
-    .feedback-main {
-        padding:
-            95px
-            18px
-            220px;
-    }
-
-    .feedback-heading h1 {
-        font-size: 50px;
+    .feedback-page {
+        padding: 84px 16px 40px;
     }
 
     .quote-text {
@@ -944,7 +960,7 @@
     }
 
     .feedback-stars {
-        font-size: 12px;
+        font-size: 14px;
     }
 
 }
@@ -959,8 +975,7 @@
     .feedback-background,
     .feedback-heading,
     .feedback-quote,
-    .feedback-benefits,
-    .feedback-mascot {
+    .feedback-benefits {
 
         transition: none;
 
@@ -969,9 +984,7 @@
         opacity: 1;
     }
 
-    .quote-content,
-    .mascot-vibrate,
-    .content-reveal {
+    .quote-content {
 
         animation: none;
     }
