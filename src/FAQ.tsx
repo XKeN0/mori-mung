@@ -10,7 +10,7 @@ const faqs = [
     {
         question: "What is Mori Mung?",
         answer:
-            "Mori Mung is a food product made with carefully selected ingredients, created to provide a simple and enjoyable food experience."
+            "A crispy twist on classic murukku made with moringa and mung beans-crafted for everyday snacking with rich flavour and wholesome goodness in every bite."
     },
     {
         question: "What ingredients are used?",
