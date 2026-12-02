@@ -201,27 +201,6 @@ function Feedbacks() {
 
                 <div className="benefit-container">
 
-                    <div className="benefit-item">
-
-                        <div className="benefit-icon">
-                            <img
-                                src={salt}
-                                alt="Low Salt"
-                            />
-                        </div>
-
-                        <div>
-                            <span className="benefit-number">
-                                01
-                            </span>
-
-                            <h3>
-                                Low Salt
-                            </h3>
-                        </div>
-
-                    </div>
-
 
                     <div className="benefit-item">
 
@@ -234,7 +213,7 @@ function Feedbacks() {
 
                         <div>
                             <span className="benefit-number">
-                                02
+                                01
                             </span>
 
                             <h3>
@@ -256,7 +235,7 @@ function Feedbacks() {
 
                         <div>
                             <span className="benefit-number">
-                                03
+                                02
                             </span>
 
                             <h3>
@@ -278,7 +257,7 @@ function Feedbacks() {
 
                         <div>
                             <span className="benefit-number">
-                                04
+                                03
                             </span>
 
                             <h3>

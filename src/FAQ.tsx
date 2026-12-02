@@ -4,6 +4,7 @@ import "./FAQ.css";
 
 import packaging from "./assets/new-front.png";
 import packaging_back from "./assets/new-back.png";
+import mascot from "./assets/morimung-mascot.png";
 
 
 const faqs = [
@@ -25,7 +26,8 @@ const faqs = [
     {
         question: "How can I request a quotation?",
         answer:
-            "Click the Mori Mung mascot three times to reveal our contact information and get in touch with us for a quotation."
+            "Click the Mori Mung mascot below three times to reveal our contact information and get in touch with us for a quotation.",
+        hasMascot: true
     }
 ];
 
@@ -33,6 +35,11 @@ const faqs = [
 function FAQ() {
 
     const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+
+    // mascot state
+    const [clickCount, setClickCount] = useState(0);
+    const [showContact, setShowContact] = useState(false);
+    const [isVibrating, setIsVibrating] = useState(false);
 
 
     const handleFAQClick = (index: number) => {
@@ -42,6 +49,24 @@ function FAQ() {
                 ? null
                 : index
         );
+
+    };
+
+
+    const handleMascotClick = () => {
+
+        const newCount = clickCount + 1;
+
+        setClickCount(newCount);
+        setIsVibrating(true);
+
+        setTimeout(() => {
+            setIsVibrating(false);
+        }, 300);
+
+        if (newCount >= 3) {
+            setShowContact(true);
+        }
 
     };
 
@@ -96,9 +121,6 @@ function FAQ() {
                 </h1>
 
 
-                
-
-
                 {/* ============================================
                     PRODUCT
                 ============================================= */}
@@ -113,9 +135,6 @@ function FAQ() {
                     />
 
                 </div>
-
-
-                
 
             </div>
 
@@ -163,6 +182,7 @@ function FAQ() {
 
                                 <button
                                     className="faq-question"
+                                    aria-expanded={isOpen}
                                     onClick={() =>
                                         handleFAQClick(index)
                                     }
@@ -192,11 +212,136 @@ function FAQ() {
                                 </button>
 
 
-                                <div className="faq-answer">
+                                <div
+                                    className="faq-answer"
+                                    aria-hidden={!isOpen}
+                                >
 
-                                    <p>
-                                        {faq.answer}
-                                    </p>
+                                    <div className="faq-answer-inner">
+
+                                        <p className="faq-answer-text">
+                                            {faq.answer}
+                                        </p>
+
+                                        {faq.hasMascot && (
+                                            <div className="faq-mascot-section">
+
+                                                {!showContact && (
+                                                    <div className="mascot-hint" key={clickCount}>
+
+                                                        {clickCount === 0 && (
+                                                            <p>
+                                                                Something interesting is
+                                                                hiding here... 👀
+                                                            </p>
+                                                        )}
+
+                                                        {clickCount === 1 && (
+                                                            <p>
+                                                                Hmm... try clicking again!
+                                                            </p>
+                                                        )}
+
+                                                        {clickCount === 2 && (
+                                                            <p>
+                                                                One more time! 👀
+                                                            </p>
+                                                        )}
+
+                                                    </div>
+                                                )}
+
+                                                <div className="mascot-content">
+
+                                                    {!showContact && (
+                                                        <div className="mascot-float">
+                                                            <button
+                                                                className="mascot-container"
+                                                                onClick={handleMascotClick}
+                                                                aria-label="Mori Mung mascot"
+                                                                tabIndex={isOpen ? 0 : -1}
+                                                            >
+                                                                <img
+                                                                    src={mascot}
+                                                                    alt="Mori Mung Mascot"
+                                                                    className={`mascot ${
+                                                                        isVibrating
+                                                                            ? "is-vibrating"
+                                                                            : ""
+                                                                    }`}
+                                                                />
+                                                            </button>
+                                                        </div>
+                                                    )}
+
+                                                    {showContact && (
+                                                        <div className="content-reveal">
+
+                                                            <button
+                                                                className="contact-close"
+                                                                onClick={() => {
+                                                                    setShowContact(false);
+                                                                    setClickCount(0);
+                                                                }}
+                                                                aria-label="Close contact"
+                                                                tabIndex={isOpen ? 0 : -1}
+                                                            >
+                                                                ×
+                                                            </button>
+
+                                                            <span className="contact-label">
+                                                                LET'S CONNECT
+                                                            </span>
+
+                                                            <h3>
+                                                                Interested in
+                                                                <br />
+                                                                Mori Mung?
+                                                            </h3>
+
+                                                            <p>
+                                                                Want to request a quotation
+                                                                or share your experience
+                                                                with us?
+                                                            </p>
+
+                                                            <div className="contact-buttons">
+
+                                                                <a
+                                                                    href="tel:+60123456789"
+                                                                    className="contact-btn"
+                                                                    tabIndex={isOpen ? 0 : -1}
+                                                                >
+                                                                    <span>
+                                                                        REQUEST A QUOTATION
+                                                                    </span>
+
+                                                                    <b>↗</b>
+                                                                </a>
+
+                                                                <a
+                                                                    href="mailto:hello@morimung.com"
+                                                                    className="contact-btn"
+                                                                    tabIndex={isOpen ? 0 : -1}
+                                                                >
+                                                                    <span>
+                                                                        SHARE YOUR TESTIMONY
+                                                                    </span>
+
+                                                                    <b>↗</b>
+                                                                </a>
+
+                                                            </div>
+
+                                                        </div>
+                                                    )}
+
+                                                </div>
+
+                                            </div>
+                                        )}
+
+                                    </div>
 
                                 </div>
 
