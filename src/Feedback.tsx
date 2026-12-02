@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import "./Feedback.css";
 
 import protein from "./assets/icons/protein.png";
-import salt from "./assets/icons/salt.png";
 import fibre from "./assets/icons/fibre.png";
 import halal from "./assets/icons/halal.png";
 
